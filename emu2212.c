@@ -489,3 +489,11 @@ SCC_set_type (SCC * scc, uint32_t type)
 {
   scc->type = type;
 }
+
+int SCC_save_state(SCC *scc, uint8_t *out) {
+  if (out) memcpy(out, scc, sizeof(SCC));
+  return (int)sizeof(SCC);
+}
+void SCC_load_state(SCC *scc, const uint8_t *in, int size) {
+  if (size >= (int)sizeof(SCC)) memcpy(scc, in, sizeof(SCC)); /* scalar-only state */
+}

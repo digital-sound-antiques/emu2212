@@ -57,8 +57,9 @@ internal_refresh (SCC * scc)
   if (scc->quality)
   {
     scc->base_incr = 2 << GETA_BITS;
-    scc->realstep = (uint32_t) ((1 << 31) / scc->rate);
-    scc->sccstep = (uint32_t) ((1 << 31) / (scc->clk / 2));
+    /* Exact integer ratio: one output sample = clk units, one SCC step (clk/2) = rate*2 units. */
+    scc->realstep = scc->clk;
+    scc->sccstep = scc->rate * 2;
     scc->scctime = 0;
   }
   else
@@ -311,6 +312,9 @@ static inline void
 write_standard (SCC * scc, uint32_t adr, uint32_t val)
 {
   adr &= 0xFF;
+
+  if (0x90 <= adr && adr < 0xA0) /* 90h-9Fh is a mirror of 80h-8Fh */
+    adr -= 0x10;
 
   if (adr < 0x80)               /* wave */
   {

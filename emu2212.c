@@ -313,6 +313,9 @@ write_standard (SCC * scc, uint32_t adr, uint32_t val)
 {
   adr &= 0xFF;
 
+  if (0x90 <= adr && adr < 0xA0) /* 90h-9Fh is a mirror of 80h-8Fh */
+    adr -= 0x10;
+
   if (adr < 0x80)               /* wave */
   {
     SCC_writeReg (scc, adr, val);

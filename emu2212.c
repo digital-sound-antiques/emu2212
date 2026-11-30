@@ -13,6 +13,8 @@
   2015 12-13 : Version 1.15 -- Changed own integer types to C99 stdint.h types.
   2016 09-06 : Version 1.16 -- Support per-channel output.
   2026 07-22 : Version 1.17 -- Added SCC_{save,load}State().
+  2026 11-30 : Version 1.18 -- Fixed the pitch error at quality 1 (issue#1).
+                               Fixed the register mirror at 9890h-989Fh (issue#2).
 
   Registar map for SCC_writeReg()
 

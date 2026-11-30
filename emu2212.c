@@ -57,8 +57,9 @@ internal_refresh (SCC * scc)
   if (scc->quality)
   {
     scc->base_incr = 2 << GETA_BITS;
-    scc->realstep = (uint32_t) ((1 << 31) / scc->rate);
-    scc->sccstep = (uint32_t) ((1 << 31) / (scc->clk / 2));
+    /* Exact integer ratio: one output sample = clk units, one SCC step (clk/2) = rate*2 units. */
+    scc->realstep = scc->clk;
+    scc->sccstep = scc->rate * 2;
     scc->scctime = 0;
   }
   else
